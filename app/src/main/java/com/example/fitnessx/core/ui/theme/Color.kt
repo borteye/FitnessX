@@ -1,4 +1,4 @@
-package com.example.fitnessx.ui.theme
+package com.example.fitnessx.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

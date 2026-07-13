@@ -1,12 +1,19 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+
+    //hilt
+    id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android")
+
+    //navigation
+    kotlin("plugin.serialization") version "2.0.21"
 }
 
 android {
     namespace = "com.example.fitnessx"
     compileSdk {
-        version = release(36) {
+        version = release(37) {
             minorApiLevel = 1
         }
     }
@@ -29,8 +36,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
         compose = true
@@ -38,6 +45,19 @@ android {
 }
 
 dependencies {
+    //hilt
+    implementation("com.google.dagger:hilt-android:2.60.1")
+    ksp("com.google.dagger:hilt-android-compiler:2.60.1")
+
+    //datastore preference
+    implementation("androidx.datastore:datastore-preferences:1.2.1")
+
+    //navigation
+    val nav_version = "2.9.8"
+    implementation("androidx.navigation:navigation-compose:${nav_version}")
+
+
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

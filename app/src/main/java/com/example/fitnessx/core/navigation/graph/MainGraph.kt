@@ -5,7 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.example.fitnessx.core.navigation.Routes
-import com.example.fitnessx.feature.main.presentation.MainScreen
+import com.example.fitnessx.feature.main.presentation.screen.MainScreen
 
 fun NavGraphBuilder.mainGraph(navController: NavController) {
     navigation(

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -8,7 +10,20 @@ plugins {
 
     //navigation
     kotlin("plugin.serialization") version "2.0.21"
+    alias(libs.plugins.google.gms.google.services)
 }
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
+val apiKeys = listOf(
+    "WEB_CLIENT_ID"
+)
+
+
 
 android {
     namespace = "com.example.fitnessx"
@@ -26,6 +41,22 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        for (keyName in apiKeys) {
+
+            val value = localProperties[keyName]?.toString()
+            if (value.isNullOrBlank()) {
+                println("⚠️  WARNING: '$keyName' is missing from local.properties!")
+            }
+
+            buildConfigField(
+                "String",
+                keyName,
+                "\"${localProperties[keyName] ?: ""}\""
+            )
+        }
+
+
     }
 
     buildTypes {
@@ -41,13 +72,16 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
 dependencies {
     //hilt
     implementation("com.google.dagger:hilt-android:2.60.1")
+    implementation("androidx.hilt:hilt-lifecycle-viewmodel-compose:1.3.0")
     ksp("com.google.dagger:hilt-android-compiler:2.60.1")
+
 
     //datastore preference
     implementation("androidx.datastore:datastore-preferences:1.2.1")
@@ -56,6 +90,11 @@ dependencies {
     val nav_version = "2.9.8"
     implementation("androidx.navigation:navigation-compose:${nav_version}")
 
+    //firebase
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.firebase.auth)
+    implementation(libs.googleid)
 
 
     implementation(platform(libs.androidx.compose.bom))

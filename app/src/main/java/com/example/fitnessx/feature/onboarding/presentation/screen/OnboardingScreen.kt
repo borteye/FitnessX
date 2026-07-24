@@ -26,7 +26,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
 }
 
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun OnboardingScreenPreview() {
     OnboardingScreen(onFinish = {})

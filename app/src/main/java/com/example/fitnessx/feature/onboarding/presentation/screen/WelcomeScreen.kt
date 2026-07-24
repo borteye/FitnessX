@@ -87,14 +87,15 @@ fun WelcomeScreen(onGetStarted: () -> Unit) {
                 variant = ButtonVariant.WHITE,
                 size = ButtonSize.LARGE,
                 width = ButtonWidth.FILL,
-                onClick = { onGetStarted() }
+                onClick = { onGetStarted() },
+                label = "Get Started"
             )
         }
 
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun WelcomeScreenPreview() {
     WelcomeScreen(onGetStarted = {})

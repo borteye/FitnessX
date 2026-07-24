@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.fitnessx.core.navigation.AppNavigation
 import com.example.fitnessx.core.ui.theme.FitnessXTheme
+import com.example.fitnessx.feature.auth.presentation.screen.RegisterScreen_1
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -23,6 +24,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     innerPadding
                     AppNavigation()
+//                    RegisterScreen_1()
                 }
             }
         }

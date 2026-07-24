@@ -1,6 +1,10 @@
 package com.example.fitnessx.core.ui.component
 
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -74,7 +78,9 @@ fun AppButton(
     iconPosition: IconPosition? = IconPosition.LEFT,
     size: ButtonSize = ButtonSize.LARGE,
     width: ButtonWidth = ButtonWidth.FILL,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    label: String,
+    isLoading: Boolean = false
 ) {
     val containerBrush = when (variant) {
         ButtonVariant.PRIMARY -> Brush.linearGradient(
@@ -180,16 +186,21 @@ fun AppButton(
                     )
                 }
 
-                Text(
-                    text = "Get Started",
-                    style = TextStyle(
-                        fontSize = dimensions.fontSize,
-                        fontFamily = PoppinsFontFamily,
-                        fontWeight = dimensions.fontWeight,
-                        brush = textBrush
+                if (isLoading) {
+                    LoadingIndicator(bubbleSize = 7.5.dp)
 
+                } else {
+                    Text(
+                        text = label,
+                        style = TextStyle(
+                            fontSize = dimensions.fontSize,
+                            fontFamily = PoppinsFontFamily,
+                            fontWeight = dimensions.fontWeight,
+                            brush = textBrush
+
+                        )
                     )
-                )
+                }
 
                 if (icon != null && iconPosition == IconPosition.RIGHT) {
                     Icon(
@@ -212,6 +223,7 @@ fun AppButtonPreview() {
         variant = ButtonVariant.PRIMARY,
         size = ButtonSize.LARGE,
         onClick = {},
-        width = ButtonWidth.FILL
+        width = ButtonWidth.FILL,
+        label = "Get Started"
     )
 }
